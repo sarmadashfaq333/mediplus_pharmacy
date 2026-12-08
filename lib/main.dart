@@ -2,10 +2,18 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter/services.dart' show rootBundle;
+import 'package:hive_flutter/hive_flutter.dart';
 import 'product.dart';
 import 'cart_provider.dart';
+import 'cart_item.dart';
+import 'cart_screen.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Hive.initFlutter();
+  Hive.registerAdapter(CartItemAdapter());
+  await Hive.openBox('cart');
+
   runApp(
     ChangeNotifierProvider(
       create: (context) => CartProvider(),
@@ -75,14 +83,12 @@ class _CatalogueScreenState extends State<CatalogueScreen> {
       appBar: AppBar(
         title: const Text('MediPlus Pharmacy'),
         actions: [
-          Consumer<CartProvider>(
-            builder: (context, cart, child) {
-              return Padding(
-                padding: const EdgeInsets.all(16.0),
-                child: Center(
-                  child: Text('Cart: ${cart.cartItems.length}',
-                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                ),
+          IconButton(
+            icon: const Icon(Icons.shopping_cart),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => CartScreen()), // Yahan const hata diya hai
               );
             },
           ),
