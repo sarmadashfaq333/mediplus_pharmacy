@@ -51,4 +51,9 @@ class CartProvider extends ChangeNotifier {
   double get totalPrice {
     return _cartItems.fold(0, (sum, item) => sum + (item.product.price * item.quantity));
   }
+  void clearCart() {
+    _cartBox.clear();
+    _cartItems.clear();
+    notifyListeners();
+  }
 }

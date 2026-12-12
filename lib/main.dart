@@ -7,12 +7,16 @@ import 'product.dart';
 import 'cart_provider.dart';
 import 'cart_item.dart';
 import 'cart_screen.dart';
+import 'checkout_screen.dart';
+import 'order.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter();
   Hive.registerAdapter(CartItemAdapter());
+  Hive.registerAdapter(OrderAdapter());
   await Hive.openBox('cart');
+  await Hive.openBox<Order>('orders');
 
   runApp(
     ChangeNotifierProvider(
@@ -88,7 +92,16 @@ class _CatalogueScreenState extends State<CatalogueScreen> {
             onPressed: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => CartScreen()), // Yahan const hata diya hai
+                MaterialPageRoute(builder: (context) => CartScreen()),
+              );
+            },
+          ),
+          IconButton(
+            icon: const Icon(Icons.check_circle),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => CheckoutScreen()),
               );
             },
           ),
