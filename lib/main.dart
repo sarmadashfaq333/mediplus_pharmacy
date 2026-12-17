@@ -111,26 +111,32 @@ class _CatalogueScreenState extends State<CatalogueScreen> {
           ? const Center(child: CircularProgressIndicator())
           : _hasError
           ? const Center(child: Text('Failed to load products.'))
-          : ListView.builder(
-        itemCount: _products.length,
-        itemBuilder: (context, index) {
-          final product = _products[index];
-          return Card(
-            margin: const EdgeInsets.all(8.0),
-            child: ListTile(
-              leading: Image.network(product.image, width: 50, height: 50, fit: BoxFit.cover),
-              title: Text(product.name),
-              subtitle: Text('Rs. ${product.price}'),
-              trailing: ElevatedButton(
-                onPressed: () {
-                  Provider.of<CartProvider>(context, listen: false).addItem(product);
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('${product.name} added to cart')),
-                  );
-                },
-                child: const Text('Add to Cart'),
-              ),
-            ),
+          : LayoutBuilder(
+        builder: (context, constraints) {
+          // Responsive grid: 1 column on mobile, 2 on wider screens
+          int crossAxisCount = constraints.maxWidth > 600 ? 2 : 1;
+          return ListView.builder(
+            itemCount: _products.length,
+            itemBuilder: (context, index) {
+              final product = _products[index];
+              return Card(
+                margin: const EdgeInsets.all(8.0),
+                child: ListTile(
+                  leading: Image.network(product.image, width: 50, height: 50, fit: BoxFit.cover),
+                  title: Text(product.name),
+                  subtitle: Text('Rs. ${product.price}'),
+                  trailing: ElevatedButton(
+                    onPressed: () {
+                      Provider.of<CartProvider>(context, listen: false).addItem(product);
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text('${product.name} added to cart')),
+                      );
+                    },
+                    child: const Text('Add to Cart'),
+                  ),
+                ),
+              );
+            },
           );
         },
       ),
