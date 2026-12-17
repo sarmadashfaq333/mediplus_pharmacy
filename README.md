@@ -54,5 +54,5 @@ Live demo: https://sarmadashfaq333.github.io/mediplus\_pharmacy/
 
 \## Demo Video
 
-\[Add your YouTube link here]
+https://youtu.be/SwswNIKfet4
 
