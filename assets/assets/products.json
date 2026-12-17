@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "name": "Paracetamol 500mg",
+    "price": 50.0,
+    "image": "https://via.placeholder.com/150"
+  },
+  {
+    "id": 2,
+    "name": "Panadol Extra",
+    "price": 75.0,
+    "image": "https://via.placeholder.com/150"
+  },
+  {
+    "id": 3,
+    "name": "Brufen 400mg",
+    "price": 120.0,
+    "image": "https://via.placeholder.com/150"
+  }
+]
